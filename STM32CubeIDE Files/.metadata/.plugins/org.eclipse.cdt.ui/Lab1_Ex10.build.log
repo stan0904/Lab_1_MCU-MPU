@@ -1,0 +1,47 @@
+11:20:22 **** Incremental Build of configuration Debug for project Lab1_Ex10 ****
+make -j16 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_it.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/stm32f1xx_it.d" -MT"Core/Src/stm32f1xx_it.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_it.o"
+arm-none-eabi-gcc "../Core/Src/syscalls.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/syscalls.d" -MT"Core/Src/syscalls.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/syscalls.o"
+arm-none-eabi-gcc "../Core/Src/sysmem.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/sysmem.d" -MT"Core/Src/sysmem.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/sysmem.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f1xx.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/system_stm32f1xx.d" -MT"Core/Src/system_stm32f1xx.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/system_stm32f1xx.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:99:9: warning: implicit declaration of function 'clearAllClock' [-Wimplicit-function-declaration]
+   99 |         clearAllClock();
+      |         ^~~~~~~~~~~~~
+../Core/Src/main.c:100:9: warning: implicit declaration of function 'setNumberOnClock' [-Wimplicit-function-declaration]
+  100 |         setNumberOnClock(i);
+      |         ^~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:180:6: warning: conflicting types for 'clearAllClock'
+  180 | void clearAllClock(){
+      |      ^~~~~~~~~~~~~
+../Core/Src/main.c:99:9: note: previous implicit declaration of 'clearAllClock' was here
+   99 |         clearAllClock();
+      |         ^~~~~~~~~~~~~
+../Core/Src/main.c:183:6: warning: conflicting types for 'setNumberOnClock'
+  183 | void setNumberOnClock(int num){
+      |      ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:100:9: note: previous implicit declaration of 'setNumberOnClock' was here
+  100 |         setNumberOnClock(i);
+      |         ^~~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "Lab1_Ex10.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\NCPC\OneDrive\Desktop\Lab1_VXL-\STM32CubeIDE Files\Lab1_Ex10\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Lab1_Ex10.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Lab1_Ex10.elf
+ 
+arm-none-eabi-size   Lab1_Ex10.elf 
+arm-none-eabi-objdump -h -S  Lab1_Ex10.elf  > "Lab1_Ex10.list"
+arm-none-eabi-objcopy  -O ihex  Lab1_Ex10.elf  "Lab1_Ex10.hex"
+arm-none-eabi-objcopy  -O binary  Lab1_Ex10.elf  "Lab1_Ex10.bin"
+   text	   data	    bss	    dec	    hex	filename
+   4852	     20	   1572	   6444	   192c	Lab1_Ex10.elf
+Finished building: default.size.stdout
+ 
+Finished building: Lab1_Ex10.bin
+Finished building: Lab1_Ex10.hex
+ 
+ 
+Finished building: Lab1_Ex10.list
+ 
+
+11:20:26 Build Finished. 0 errors, 4 warnings. (took 3s.736ms)
+

@@ -1,0 +1,22 @@
+16:36:27 **** Incremental Build of configuration Debug for project Lab1_Ex5 ****
+make -j16 all 
+arm-none-eabi-gcc -o "Lab1_Ex5.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\NCPC\OneDrive\Desktop\Lab1_VXL-\STM32CubeIDE Files\Lab1_Ex5\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Lab1_Ex5.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Lab1_Ex5.elf
+ 
+arm-none-eabi-size   Lab1_Ex5.elf 
+arm-none-eabi-objdump -h -S  Lab1_Ex5.elf  > "Lab1_Ex5.list"
+arm-none-eabi-objcopy  -O ihex  Lab1_Ex5.elf  "Lab1_Ex5.hex"
+   text	   data	    bss	    dec	    hex	filename
+   5876	     20	   1572	   7468	   1d2c	Lab1_Ex5.elf
+arm-none-eabi-objcopy  -O binary  Lab1_Ex5.elf  "Lab1_Ex5.bin"
+Finished building: default.size.stdout
+ 
+Finished building: Lab1_Ex5.bin
+Finished building: Lab1_Ex5.hex
+ 
+ 
+Finished building: Lab1_Ex5.list
+ 
+
+16:36:28 Build Finished. 0 errors, 0 warnings. (took 774ms)
+
